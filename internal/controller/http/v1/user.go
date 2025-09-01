@@ -9,7 +9,31 @@ import (
 )
 
 func (r *V1) getUserList(ctx *fiber.Ctx) error {
-	res, err := r.userCase.UsersService.GetList(ctx.UserContext(), entity.GetListFilter{})
+	var (
+		req entity.GetListFilter
+	)
+
+	req.Page = ctx.QueryInt("page", 0)
+	req.Limit = ctx.QueryInt("limit", 10)
+	search := ctx.Query("search", "")
+
+	if search != "" {
+
+		req.Filters = append(req.Filters,
+			entity.Filter{
+				Column: "slug",
+				Type:   "search",
+				Value:  search,
+			},
+		)
+	}
+
+	req.OrderBy = append(req.OrderBy, entity.OrderBy{
+		Column: "created_at",
+		Order:  "desc",
+	})
+
+	res, err := r.userCase.UsersService.GetList(ctx.UserContext(), req)
 	if err != nil {
 		r.log.Error(err, "http - v1 - get user list")
 		return r.HandleErrorResponse(ctx, http.StatusInternalServerError, "internal server error", err)

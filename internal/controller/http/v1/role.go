@@ -53,7 +53,7 @@ func (r *V1) getRoleList(ctx *fiber.Ctx) error {
 		Order:  "desc",
 	})
 
-	res, err := r.userCase.RolesService.GetList(ctx.UserContext(), entity.GetListFilter{})
+	res, err := r.userCase.RolesService.GetList(ctx.UserContext(), req)
 	if err != nil {
 		r.log.Error(err, "http - v1 - get role list")
 		return r.HandleErrorResponse(ctx, http.StatusInternalServerError, "internal server error", err)
