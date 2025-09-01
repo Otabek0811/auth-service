@@ -90,6 +90,7 @@ func (r *V1) resendActivation(ctx *fiber.Ctx) error {
 func (r *V1) login(ctx *fiber.Ctx) error {
 	ip := ctx.IP()
 	attempts, lastTime := r.loginLimiter.Get(ip)
+
 	if attempts > 3 && time.Since(lastTime) < 5*time.Minute {
 		return r.HandleErrorResponse(ctx, http.StatusTooManyRequests, "too many attempts", errors.New("try again later"))
 	}

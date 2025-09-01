@@ -26,10 +26,12 @@ WORKDIR /app/auth-service
 # # Copy the binary from the builder stage
 COPY --from=builder /app/auth-service/auth-service-binary /app/auth-service
 COPY --from=builder /app/auth-service/.env /app/auth-service/.env
-COPY --from=builder /app/auth-service/resource /app/auth-service/
+
+RUN mkdir -p /app/auth-service/resource
+COPY --from=builder /app/auth-service/resource ./resource
 
 # Expose the port your application uses (optional)
-EXPOSE 8080
+EXPOSE 8090
 
 # Command to run the binary
 CMD ["/app/auth-service/auth-service-binary"]

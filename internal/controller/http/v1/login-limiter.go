@@ -37,5 +37,8 @@ func (l *LoginLimiter) Reset(ip string) {
 func (l *LoginLimiter) Get(ip string) (int, time.Time) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
+	if _, ok := l.attempts[ip]; !ok {
+		return 0, time.Time{}
+	}
 	return l.attempts[ip], l.timestamps[ip]
 }
